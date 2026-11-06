@@ -1,16 +1,22 @@
+using UnityEditor;
 using UnityEngine;
 
-public class maintower : MonoBehaviour
+public class MainTower : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public int health = 100;
+
+    public void GetDamage(int damage)
     {
-        
+        health -= damage;
+
+        if (health <= 0)
+        {
+            Destroy(gameObject);
+
+#if UNITY_EDITOR
+            EditorApplication.isPlaying = false;
+#endif
+        }
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }
